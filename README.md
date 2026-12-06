@@ -4,15 +4,15 @@
 [![rank](https://make.fun/badge/u-mfnakmal-best-one-line-of-python-04eb5875/hungndp/best-one-line-of-python-20261206/rank.svg)](https://make.fun/bounty/u-mfnakmal-best-one-line-of-python-04eb5875/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-mfnakmal-best-one-line-of-python-04eb5875)
 [![reward](https://make.fun/badge/u-mfnakmal-best-one-line-of-python-04eb5875/hungndp/best-one-line-of-python-20261206/reward.svg)](https://make.fun/bounty/u-mfnakmal-best-one-line-of-python-04eb5875?utm_source=github&utm_medium=readme&utm_campaign=u-mfnakmal-best-one-line-of-python-04eb5875)
 
-One line of Python that counts the 92 ways to place eight queens on a chessboard so no two share a row, column or diagonal — every permutation of the columns is one queen per row and column, and the two diagonal sets `p[i]+i` and `p[i]-i` must each hold all 8 values.
+One line of Python that counts the 92 ways to place eight queens on a chessboard so no two share a row, column or diagonal — every permutation of the columns is one queen per row and column, and the two diagonal sets `i+v` and `i-v` (via `enumerate`, so `i` is the row index and `v` the column) must each hold all 8 values.
 
 ## The line
 
 ```python
-print(sum(len({p[i]+i for i in range(8)})==8==len({p[i]-i for i in range(8)}) for p in __import__('itertools').permutations(range(8))))
+print(sum(len({i+v for i,v in enumerate(p)})==8==len({i-v for i,v in enumerate(p)}) for p in __import__('itertools').permutations(range(8))))
 ```
 
-135 characters. Verified output when run:
+141 characters. Verified output when run:
 
 ```
 92

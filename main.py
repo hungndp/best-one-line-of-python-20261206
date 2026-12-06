@@ -6,17 +6,19 @@ Writes the chosen one-liner to $MAKEFUN_OUTPUT_DIR/entry.txt
 expression, the ways to place eight queens on a chessboard so no
 two share a row, column or diagonal: every permutation of the
 columns is one queen per row and column, and the two diagonal sets
-p[i]+i and p[i]-i must each hold all 8 values. Verified output: 92.
+i+v and i-v (via enumerate over each permutation, so i is the row
+index and v the column) must each hold all 8 values. Verified
+output: 92.
 """
 
 import os
 import subprocess
 import sys
 
-# The entry: one line of Python, 135 characters. It counts the
+# The entry: one line of Python, 141 characters. It counts the
 # solutions rather than listing them, because 92 is the famous,
 # checkable answer to the eight-queens problem.
-LINE = "print(sum(len({p[i]+i for i in range(8)})==8==len({p[i]-i for i in range(8)}) for p in __import__('itertools').permutations(range(8))))"
+LINE = "print(sum(len({i+v for i,v in enumerate(p)})==8==len({i-v for i,v in enumerate(p)}) for p in __import__('itertools').permutations(range(8))))"
 
 # What the line prints when run: the number of 8-queens solutions.
 EXPECTED_OUTPUT = "92\n"
